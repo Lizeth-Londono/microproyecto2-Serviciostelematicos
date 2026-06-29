@@ -1,0 +1,6 @@
+# Claves privadas y certificados - nunca subir a un repo publico
+*.key
+*.pem
+server.key
+server.crt
+privkey.pem

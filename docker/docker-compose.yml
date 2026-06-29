@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  db:
+    image: mysql:5.7
+    container_name: microproyecto2_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - appnet
+
+  app:
+    build: .
+    container_name: microproyecto2_app
+    depends_on:
+      - db
+    environment:
+      - MYSQL_HOST=db
+    networks:
+      - appnet
+
+  apache:
+    build: ./apache
+    container_name: microproyecto2_apache
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
